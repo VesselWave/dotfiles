@@ -115,6 +115,14 @@
       "row": 4
     },
     {
+      "id": "builtin_tailscale",
+      "enabled": true,
+      "w": 4,
+      "h": 4,
+      "col": 3,
+      "row": 4
+    },
+    {
       "id": "edit",
       "enabled": true,
       "w": 1,
