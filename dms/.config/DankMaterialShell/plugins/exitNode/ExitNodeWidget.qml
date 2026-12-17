@@ -1,6 +1,8 @@
 import QtQuick
 import qs.Common
 import qs.DCommon.Widgets
+import qs.Modules.ControlCenter
+import qs.Modules.ControlCenter.BuiltinPlugins
 import qs.Modules.ControlCenter.Widgets
 import qs.Modules.Plugins
 import qs.Services
@@ -9,6 +11,8 @@ import qs.Widgets
 PluginComponent {
     id: root
 
+    // Shows DMS's own Tailscale panel (connection, LAN access, devices) instead of the short list.
+    property bool showPanel: false
     readonly property var exitNode: TailscaleService.currentExitNode
     readonly property color pillColor: exitNode ? Theme.primary : Theme.widgetIconColor
     readonly property var choices: [
@@ -32,7 +36,20 @@ PluginComponent {
         service: TailscaleService
     }
 
-    popoutWidth: 240
+    onInteractionActiveChanged: {
+        if (!interactionActive)
+            showPanel = false;
+    }
+
+    Loader {
+        id: tailscaleWidget
+        active: root.showPanel
+        visible: false
+        sourceComponent: TailscaleWidget {}
+        onLoaded: TailscaleService.refresh(null)
+    }
+
+    popoutWidth: showPanel ? 420 : 240
 
     horizontalBarPill: Component {
         Row {
@@ -67,11 +84,25 @@ PluginComponent {
 
     popoutContent: Component {
         PopoutComponent {
-            headerText: "Exit node"
-            detailsText: TailscaleService.connected ? "" : "Tailscale is disconnected"
+            headerText: root.showPanel ? "Tailscale" : "Exit node"
+            detailsText: TailscaleService.connected || root.showPanel ? "" : "Tailscale is disconnected"
+            headerActions: DActionButton {
+                iconName: root.showPanel ? "arrow_back" : "device_hub"
+                iconColor: Theme.surfaceText
+                Accessible.name: root.showPanel ? "Back to exit nodes" : "Open Tailscale panel"
+                onClicked: root.showPanel = !root.showPanel
+            }
+
+            Loader {
+                width: parent.width
+                height: CcMetrics.detailHeightList
+                visible: root.showPanel
+                sourceComponent: tailscaleWidget.item?.ccDetailContent ?? null
+            }
 
             CcGroup {
                 width: parent.width
+                visible: !root.showPanel
 
                 Repeater {
                     model: root.choices
