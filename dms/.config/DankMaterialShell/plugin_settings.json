@@ -14,5 +14,8 @@
   },
   "caffeineRedesigned": {
     "enabled": false
+  },
+  "exitNode": {
+    "enabled": true
   }
 }

@@ -1,0 +1,13 @@
+{
+    "id": "exitNode",
+    "name": "Exit Node",
+    "description": "Bar switch for the Tailscale exit node",
+    "version": "1.0.0",
+    "author": "VesselWave",
+    "type": "widget",
+    "capabilities": ["dankbar-widget"],
+    "component": "./ExitNodeWidget.qml",
+    "icon": "alt_route",
+    "requires_dms": ">=2.1.0",
+    "requires": ["tailscale"]
+}
