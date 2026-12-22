@@ -324,6 +324,4 @@ include "dms/cursor.kdl"
 
 include "dms/windowrules.kdl"
 
-include "openwhispr.kdl"
-
 include "personal.kdl"
